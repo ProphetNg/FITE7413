@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useAccount } from 'wagmi';
-import { CheckCircle2, ChevronDown, CreditCard, Landmark, Loader2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, CreditCard, Landmark, Loader2, ArrowRight } from 'lucide-react';
 
 const EXCHANGE_RATE = 100; // 1 USD = 100 FITE
 
 export function PaymentWidget() {
   const { isConnected } = useAccount();
-  
+
   const [usdAmount, setUsdAmount] = useState<string>('100');
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'bank'>('card');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
@@ -18,9 +18,9 @@ export function PaymentWidget() {
 
   const handleBuy = () => {
     if (!isConnected || !usdAmount || parseFloat(usdAmount) <= 0) return;
-    
+
     setStatus('loading');
-    
+
     setTimeout(() => {
       setStatus('success');
     }, 2500);
@@ -41,10 +41,10 @@ export function PaymentWidget() {
         </div>
         <h2 className="text-2xl font-bold text-white mb-2">Fund Added Successfully!</h2>
         <p className="text-gray-300 mb-6 text-sm">
-          Your wallet has been credited with <span className="font-bold text-accent">{fiteAmount} FITE</span>. 
+          Your wallet has been credited with <span className="font-bold text-accent">{fiteAmount} FITE</span>.
           You can now seamlessly checkout at our simulated ecosystem partners.
         </p>
-        <button 
+        <button
           onClick={resetForm}
           className="w-full bg-secondary hover:bg-gray-700 text-white font-semibold py-3 rounded-xl transition-colors"
         >
@@ -69,9 +69,9 @@ export function PaymentWidget() {
             <div className="bg-[#151b24] p-4 rounded-2xl border border-gray-800 transition-colors focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/50 flex flex-col gap-1">
               <div className="flex items-center justify-between">
                 <span className="text-gray-400 text-2xl font-medium">$</span>
-                <input 
-                  type="text" 
-                  placeholder="0.00" 
+                <input
+                  type="text"
+                  placeholder="0.00"
                   value={usdAmount}
                   onChange={(e) => handleUsdChange(e.target.value)}
                   className="bg-transparent text-3xl font-bold outline-none w-full text-white placeholder-gray-600 px-2"
@@ -88,26 +88,24 @@ export function PaymentWidget() {
           <div>
             <label className="text-sm font-medium text-gray-400 mb-2 block">Payment Method</label>
             <div className="grid grid-cols-2 gap-3">
-              <button 
+              <button
                 onClick={() => setPaymentMethod('card')}
                 disabled={status === 'loading'}
-                className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border transition-all ${
-                  paymentMethod === 'card' 
-                    ? 'bg-primary/10 border-primary text-blue-400' 
+                className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border transition-all ${paymentMethod === 'card'
+                    ? 'bg-primary/10 border-primary text-blue-400'
                     : 'bg-secondary border-gray-800 hover:bg-gray-700 text-gray-400 hover:text-gray-200'
-                }`}
+                  }`}
               >
                 <CreditCard className="w-4 h-4" />
                 <span className="font-medium text-sm">Credit Card</span>
               </button>
-              <button 
+              <button
                 onClick={() => setPaymentMethod('bank')}
                 disabled={status === 'loading'}
-                className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border transition-all ${
-                  paymentMethod === 'bank' 
-                    ? 'bg-primary/10 border-primary text-blue-400' 
+                className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border transition-all ${paymentMethod === 'bank'
+                    ? 'bg-primary/10 border-primary text-blue-400'
                     : 'bg-secondary border-gray-800 hover:bg-gray-700 text-gray-400 hover:text-gray-200'
-                }`}
+                  }`}
               >
                 <Landmark className="w-4 h-4" />
                 <span className="font-medium text-sm">Bank Transfer</span>
@@ -140,19 +138,19 @@ export function PaymentWidget() {
       {/* Checkout Button */}
       <div className="mt-8">
         {!isConnected ? (
-          <button 
+          <button
             disabled
             className="w-full bg-secondary/80 text-gray-400 font-bold py-4 rounded-xl cursor-not-allowed flex items-center justify-center gap-2 shadow-inner border border-gray-700/50"
           >
             Connect Wallet to Proceed
           </button>
         ) : (
-          <button 
+          <button
             onClick={handleBuy}
             disabled={status === 'loading' || !usdAmount || parseFloat(usdAmount) <= 0}
             className={`w-full font-bold text-lg py-4 rounded-xl transition-all shadow-xl flex items-center justify-center gap-2 group
               ${(status === 'loading' || !usdAmount || parseFloat(usdAmount) <= 0)
-                ? 'bg-primary/50 cursor-not-allowed text-white/50 border border-primary/20' 
+                ? 'bg-primary/50 cursor-not-allowed text-white/50 border border-primary/20'
                 : 'bg-primary hover:bg-blue-500 text-white hover:scale-[1.01] hover:shadow-blue-500/30'
               }
             `}
